@@ -1,0 +1,6 @@
+{
+  "name": "Fabulous Modeling Agency",
+  "description": "Award-winning high-fashion modeling agency website featuring talent rosters, comp cards, scouting submissions, runway coaching, and casting booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

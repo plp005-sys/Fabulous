@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: 'Bodoni Moda', 'Playfair Display', serif;
+    --font-display: 'Syne', sans-serif;
+    --font-script: 'Caveat', cursive;
+    --font-cinzel: 'Cinzel', serif;
+    --font-montserrat: 'Montserrat', sans-serif;
+    
+    --brand-magenta: #e0218a;
+    --brand-magenta-glow: #ff2a9d;
+    --brand-gold: #d4af37;
+    --brand-dark: #07090e;
+    --brand-card: #0d111a;
+  }
+
+  body {
+    background-color: #07090e;
+    color: #f3f4f6;
+    font-family: var(--font-montserrat), sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.font-serif-fashion {
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+}
+
+.font-display-modern {
+  font-family: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-script-accent {
+  font-family: 'Caveat', cursive;
+}
+
+.font-cinzel-luxury {
+  font-family: 'Cinzel', serif;
+}
+
+/* Custom glow and backdrop effects inspired by the modern dark luxury aesthetic */
+.glow-magenta {
+  box-shadow: 0 0 50px -10px rgba(224, 33, 138, 0.4);
+}
+
+.glow-magenta-sm {
+  box-shadow: 0 0 25px -5px rgba(224, 33, 138, 0.3);
+}
+
+.glow-gold {
+  box-shadow: 0 0 50px -10px rgba(212, 175, 55, 0.35);
+}
+
+.glow-emerald-cyan {
+  box-shadow: 0 0 60px -15px rgba(16, 185, 129, 0.25);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #fef3c7 0%, #d4af37 50%, #997528 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-magenta {
+  background: linear-gradient(135deg, #ff70ba 0%, #e0218a 50%, #9d0c5a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-silver {
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #64748b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glassmorphism surfaces */
+.glass-panel {
+  background: rgba(13, 17, 26, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(20, 26, 38, 0.85);
+  border-color: rgba(224, 33, 138, 0.3);
+}
+
+/* Custom runway scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07090e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232a3b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e0218a;
+}
+
+/* Smooth keyframes */
+@keyframes pulseSubtle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(1.05); }
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 8s infinite ease-in-out;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 10s ease infinite;
+}
+
+/* Grain texture overlay */
+.bg-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
