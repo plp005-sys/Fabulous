@@ -1,13 +1,42 @@
-import React, { useState } from 'react';
-import { User, Globe, Phone, Mail, FileText, Play, ChevronDown, Quote, Sparkles, Camera, Sun, Smartphone, Focus } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { User, Globe, Phone, Mail, FileText, Play, ChevronDown, Quote, Sparkles, Camera, Sun, Smartphone, Focus, MapPin } from 'lucide-react';
 import { MODELS_DATA } from '../data/agencyData';
 import imgPanashe from '../assets/images/photographer_panashe_1787308905703.jpg';
 import zimbabweMaleBg from '../assets/images/zimbabwean_male_model_1_1787263925172.jpg';
 
 export const CastingSection: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState('ALL');
+  const [activeModelIdx, setActiveModelIdx] = useState(2);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const filters = ['ALL', 'FASHION', 'STUDIO', 'SESSION', 'TOP'];
   const models = MODELS_DATA.slice(0, 4); // Use first 4 models for carousel
+
+  const handlePrev = () => {
+    setActiveModelIdx((prev) => (prev - 1 + models.length) % models.length);
+    if (carouselRef.current) {
+      const scrollStep = carouselRef.current.clientWidth * 0.75;
+      carouselRef.current.scrollBy({ left: -scrollStep, behavior: 'smooth' });
+    }
+  };
+
+  const handleNext = () => {
+    setActiveModelIdx((prev) => (prev + 1) % models.length);
+    if (carouselRef.current) {
+      const scrollStep = carouselRef.current.clientWidth * 0.75;
+      carouselRef.current.scrollBy({ left: scrollStep, behavior: 'smooth' });
+    }
+  };
+
+  const handleSelectModel = (idx: number) => {
+    setActiveModelIdx(idx);
+    if (carouselRef.current && carouselRef.current.children[idx]) {
+      (carouselRef.current.children[idx] as HTMLElement).scrollIntoView({
+        behavior: 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
+    }
+  };
 
   const scrollToForm = () => {
     const formSection = document.getElementById('casting-form');
@@ -72,62 +101,73 @@ export const CastingSection: React.FC = () => {
       </div>
 
       {/* 2. Model Carousel / Grid */}
-      <div className="relative w-full h-[60vh] md:h-[75vh] flex mb-20 bg-black">
+      <div className="relative w-full h-[60vh] md:h-[75vh] flex mb-20 bg-black group/carousel">
         {/* PREV Label */}
-        <div className="absolute left-0 top-0 bottom-0 w-12 flex items-center justify-center z-20 mix-blend-difference">
-          <span className="text-white text-[10px] font-bold tracking-[0.3em] uppercase -rotate-90 whitespace-nowrap cursor-pointer hover:text-[#e0218a] transition-colors">
+        <div 
+          onClick={handlePrev}
+          className="absolute left-0 top-0 bottom-0 w-12 sm:w-16 flex items-center justify-center z-20 mix-blend-difference cursor-pointer select-none group/nav"
+          title="Previous Model"
+        >
+          <span className="text-white text-[10px] sm:text-xs font-bold tracking-[0.3em] uppercase -rotate-90 whitespace-nowrap cursor-pointer hover:text-[#e0218a] group-hover/nav:text-[#e0218a] group-hover/nav:scale-110 active:scale-90 transition-all duration-200">
             PREV
           </span>
         </div>
 
         {/* Carousel Grid */}
-        <div className="w-full h-full grid grid-cols-4 gap-0">
+        <div 
+          ref={carouselRef}
+          className="w-full h-full flex md:grid md:grid-cols-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-0 scroll-smooth"
+        >
           {models.map((model, idx) => {
-            const isActive = idx === 2; // Make Rachel Tate (3rd item) the active highlighted one
+            const isActive = idx === activeModelIdx;
             return (
-              <div key={model.id} className="relative h-full overflow-hidden group cursor-pointer border-r border-black/20">
+              <div 
+                key={model.id} 
+                onClick={() => handleSelectModel(idx)}
+                className="relative h-full w-[85%] sm:w-[60%] md:w-auto flex-shrink-0 overflow-hidden group cursor-pointer border-r border-black/20 snap-center transition-all"
+              >
                 <div 
                   className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                   style={{ backgroundImage: `url(${model.image})` }}
                 />
                 
                 {isActive && (
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#4a1c36] to-[#e0218a]/80 p-6 pt-12">
-                    <h3 className="text-3xl font-display-modern text-center text-white mb-1">{model.name}</h3>
-                    <p className="text-center text-[#ffcce6] text-[10px] tracking-widest uppercase font-bold mb-6">TOP MODEL</p>
+                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#4a1c36] to-[#e0218a]/80 p-4 sm:p-6 pt-10 sm:pt-12 animate-fadeIn">
+                    <h3 className="text-2xl sm:text-3xl font-display-modern text-center text-white mb-1">{model.name}</h3>
+                    <p className="text-center text-[#ffcce6] text-[10px] tracking-widest uppercase font-bold mb-4 sm:mb-6">TOP MODEL</p>
                     
-                    <div className="grid grid-cols-4 gap-y-4 gap-x-2 text-center">
+                    <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-y-3 sm:gap-y-4 gap-x-2 text-center">
                       <div>
-                        <p className="text-white font-bold text-xs">HEIGHT</p>
-                        <p className="text-[#ffcce6] text-[11px]">{model.heightCm}</p>
+                        <p className="text-white font-bold text-[10px] sm:text-xs">HEIGHT</p>
+                        <p className="text-[#ffcce6] text-[10px] sm:text-[11px]">{model.heightCm}</p>
                       </div>
                       <div>
-                        <p className="text-white font-bold text-xs">BUST</p>
-                        <p className="text-[#ffcce6] text-[11px]">{model.bust}</p>
+                        <p className="text-white font-bold text-[10px] sm:text-xs">BUST</p>
+                        <p className="text-[#ffcce6] text-[10px] sm:text-[11px]">{model.bust}</p>
                       </div>
                       <div>
-                        <p className="text-white font-bold text-xs">WAIST</p>
-                        <p className="text-[#ffcce6] text-[11px]">{model.waist}</p>
+                        <p className="text-white font-bold text-[10px] sm:text-xs">WAIST</p>
+                        <p className="text-[#ffcce6] text-[10px] sm:text-[11px]">{model.waist}</p>
                       </div>
                       <div>
-                        <p className="text-white font-bold text-xs">HIPS</p>
-                        <p className="text-[#ffcce6] text-[11px]">{model.hips}</p>
+                        <p className="text-white font-bold text-[10px] sm:text-xs">HIPS</p>
+                        <p className="text-[#ffcce6] text-[10px] sm:text-[11px]">{model.hips}</p>
                       </div>
                       <div>
-                        <p className="text-white font-bold text-xs">SHOES</p>
-                        <p className="text-[#ffcce6] text-[11px]">{model.shoes}</p>
+                        <p className="text-white font-bold text-[10px] sm:text-xs">SHOES</p>
+                        <p className="text-[#ffcce6] text-[10px] sm:text-[11px]">{model.shoes}</p>
                       </div>
                       <div>
-                        <p className="text-white font-bold text-xs">EYES</p>
-                        <p className="text-[#ffcce6] text-[11px]">{model.eyes.toUpperCase()}</p>
+                        <p className="text-white font-bold text-[10px] sm:text-xs">EYES</p>
+                        <p className="text-[#ffcce6] text-[10px] sm:text-[11px]">{model.eyes.toUpperCase()}</p>
                       </div>
                       <div>
-                        <p className="text-white font-bold text-xs">HAIR</p>
-                        <p className="text-[#ffcce6] text-[11px]">{model.hair.toUpperCase()}</p>
+                        <p className="text-white font-bold text-[10px] sm:text-xs">HAIR</p>
+                        <p className="text-[#ffcce6] text-[10px] sm:text-[11px]">{model.hair.toUpperCase()}</p>
                       </div>
                       <div>
-                        <p className="text-white font-bold text-xs">SIZE</p>
-                        <p className="text-[#ffcce6] text-[11px]">{model.dressSize}</p>
+                        <p className="text-white font-bold text-[10px] sm:text-xs">SIZE</p>
+                        <p className="text-[#ffcce6] text-[10px] sm:text-[11px]">{model.dressSize}</p>
                       </div>
                     </div>
                   </div>
@@ -138,8 +178,12 @@ export const CastingSection: React.FC = () => {
         </div>
 
         {/* NEXT Label */}
-        <div className="absolute right-0 top-0 bottom-0 w-12 flex items-center justify-center z-20 mix-blend-difference">
-          <span className="text-white text-[10px] font-bold tracking-[0.3em] uppercase rotate-90 whitespace-nowrap cursor-pointer hover:text-[#e0218a] transition-colors">
+        <div 
+          onClick={handleNext}
+          className="absolute right-0 top-0 bottom-0 w-12 sm:w-16 flex items-center justify-center z-20 mix-blend-difference cursor-pointer select-none group/nav"
+          title="Next Model"
+        >
+          <span className="text-white text-[10px] sm:text-xs font-bold tracking-[0.3em] uppercase rotate-90 whitespace-nowrap cursor-pointer hover:text-[#e0218a] group-hover/nav:text-[#e0218a] group-hover/nav:scale-110 active:scale-90 transition-all duration-200">
             NEXT
           </span>
         </div>
@@ -260,27 +304,28 @@ export const CastingSection: React.FC = () => {
             
             <div className="text-neutral-300">
               <h3 className="text-2xl font-bold text-white mb-6 leading-snug">
-                Do you want to be a famous supermodel of the best model agency in the world?
+                Do you want to be a famous supermodel or the best model agency in Zimbabwe?
               </h3>
               <p className="text-sm leading-relaxed mb-8 text-neutral-400">
-                Chicken meatball tail t-bone. Rump sirloin turkey meatball. Spare ribs frankfurter
-                beef brisket ribeye tongue bacon kevin fatback swine meatloaf ball tip rump corned
-                beef. Swine sirloin turducken kielbasa ground round porchetta sausage doner filet
-                mignon landjaeger. Bresaola porchetta sirloin.
+                Stepping onto the global runway requires more than just striking looks; it demands dedication, fierce ambition, and the right representation. To become a top-tier supermodel, you need unwavering confidence, resilience in a fast-paced environment, and a versatile portfolio. Partnering with a premier agency gives you the advantage of industry connections, expert development, and strategic career placement.
               </p>
               
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
-                  <Play className="w-2.5 h-2.5 mt-1 text-[#ff77bb] fill-[#ff77bb]" />
-                  <span className="text-sm text-neutral-300">Vestibulum ac diam sit amet quam vehicula</span>
+                  <Play className="w-2.5 h-2.5 mt-1 shrink-0 text-[#ff77bb] fill-[#ff77bb]" />
+                  <span className="text-sm text-neutral-300"><strong className="text-white">What's needed:</strong> A strong portfolio, exceptional work ethic, adaptability, and a unique, undeniable presence.</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Play className="w-2.5 h-2.5 mt-1 text-[#ff77bb] fill-[#ff77bb]" />
-                  <span className="text-sm text-neutral-300">Quisque velit nisi, pretium ut lacinia in</span>
+                  <Play className="w-2.5 h-2.5 mt-1 shrink-0 text-[#ff77bb] fill-[#ff77bb]" />
+                  <span className="text-sm text-neutral-300"><strong className="text-white">Advantages:</strong> Access to high-fashion campaigns, worldwide travel, and elite representation by industry veterans.</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Play className="w-2.5 h-2.5 mt-1 text-[#ff77bb] fill-[#ff77bb]" />
-                  <span className="text-sm text-neutral-300">Nulla quis lorem ut libero malesuada feugiat</span>
+                  <Play className="w-2.5 h-2.5 mt-1 shrink-0 text-[#ff77bb] fill-[#ff77bb]" />
+                  <span className="text-sm text-neutral-300"><strong className="text-white">The best way to be:</strong> Professional, authentic, continuously learning, and collaborative with creative directors.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Play className="w-2.5 h-2.5 mt-1 shrink-0 text-[#ff77bb] fill-[#ff77bb]" />
+                  <span className="text-sm text-neutral-300"><strong className="text-white">Benefits:</strong> Global recognition, lucrative brand endorsements, powerful networking, and personal brand growth.</span>
                 </li>
               </ul>
             </div>
@@ -300,11 +345,11 @@ export const CastingSection: React.FC = () => {
                   </div>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                      <Globe className="h-3.5 w-3.5 text-[#ff77bb]" />
+                      <MapPin className="h-3.5 w-3.5 text-[#ff77bb]" />
                     </div>
                     <input
                       type="text"
-                      placeholder="COUNTRY"
+                      placeholder="CITY"
                       className="w-full pl-10 pr-4 py-3 bg-transparent border border-white/30 text-white placeholder-white text-xs font-semibold tracking-wider focus:outline-none focus:border-[#ff77bb] transition-colors rounded-none"
                     />
                   </div>

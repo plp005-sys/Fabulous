@@ -36,7 +36,7 @@ export const AgencyStoryHello: React.FC<AgencyStoryHelloProps> = ({
               <img
                 src={simbaImage}
                 alt="Mr Simbarashe Gwawawa"
-                className="w-full h-[520px] object-cover object-center filter grayscale contrast-125 group-hover:scale-105 group-hover:filter-none transition-all duration-700"
+                className="w-full h-[520px] object-cover object-center lg:grayscale lg:contrast-125 group-hover:scale-105 lg:group-hover:grayscale-0 lg:group-hover:contrast-100 transition-all duration-700"
               />
 
               {/* Gradient lighting rim */}
